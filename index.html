@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OncoCalib Demo | MVC-Bench</title>
+    <meta name="description" content="Oncology-focused MVC-Bench website demo for image upload, model selection, calibrated confidence, and calibration metrics." />
+    <meta name="theme-color" content="#f8faff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Ambient background layers -->
+    <div class="ambient-orb ambient-orb-1" aria-hidden="true"></div>
+    <div class="ambient-orb ambient-orb-2" aria-hidden="true"></div>
+    <div class="ambient-orb ambient-orb-3" aria-hidden="true"></div>
+    <div class="ambient-grid" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#home" aria-label="OncoCalib home">
+          <span class="brand-mark">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12l8-8"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span class="brand-copy">
+            <strong>OncoCalib</strong>
+            <small>MVC-Bench Calibration Explorer</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#overview">Overview</a>
+          <a href="#demo">Demo</a>
+          <a href="#metrics">Metrics</a>
+        </nav>
+        <a class="button button-glow" href="#demo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Launch Demo
+        </a>
+      </div>
+    </header>
+
+    <main id="home">
+      <!-- ─── HERO ─── -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              Oncology Imaging · Confidence Calibration
+            </span>
+            <h1>Interactive <span class="gradient-text">Calibration</span> Demo.</h1>
+            <p class="hero-text">
+              Upload an image, select a backbone, compare calibrated vs. uncalibrated predictions,
+              and inspect ECE, ACE, MCE alongside a reliability diagram — all in one clean interface.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 8 6 4-6 4z"/></svg>
+                Open Interactive Demo
+              </a>
+              <a class="button button-ghost" href="#overview">Explore Focus Areas</a>
+            </div>
+            <div class="hero-stats" aria-label="Demo highlights">
+              <article class="hero-stat"><strong>2</strong><span>Modalities</span></article>
+              <article class="hero-stat"><strong>4</strong><span>Backbones</span></article>
+              <article class="hero-stat"><strong>ECE</strong><span>Calibration-first</span></article>
+              <article class="hero-stat"><strong>Live</strong><span>Instant updates</span></article>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" aria-hidden="true">
+            <div class="hero-card glass-card">
+              <div class="hero-card-header">
+                <span class="chip chip-primary">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 14.9A7 7 0 1 1 18 10M12 10v4l2 2"/></svg>
+                  Workflow
+                </span>
+                <span class="chip chip-rose">Light Theme</span>
+              </div>
+              <div class="workflow-grid">
+                <article class="workflow-card">
+                  <div class="workflow-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <h3>Upload or sample</h3>
+                  <p>Instant local preview for pathology tiles and thoracic x-rays.</p>
+                </article>
+                <article class="workflow-card">
+                  <div class="workflow-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  </div>
+                  <h3>Select backbone</h3>
+                  <p>PLIP, QuiltNet, MedCLIP, or BioMedCLIP.</p>
+                </article>
+                <article class="workflow-card workflow-card-wide">
+                  <div class="workflow-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  </div>
+                  <h3>Inspect calibrated confidence &amp; metrics</h3>
+                  <p>Predicted confidence, reliability curve, ECE, ACE, MCE at a glance.</p>
+                </article>
+              </div>
+              <div class="hero-mini-status">
+                <div class="mini-status-card">
+                  <span>Active focus</span>
+                  <strong id="hero-active-focus">Histopathology</strong>
+                </div>
+                <div class="mini-status-card">
+                  <span>Current mode</span>
+                  <strong id="hero-active-mode">Calibrated</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── OVERVIEW ─── -->
+      <section id="overview" class="section section-soft">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-label">Clinical Focus Areas</span>
+            <h2>Framed for oncology-facing calibration demos.</h2>
+            <p>The interface targets histopathology and thoracic imaging, keeping the calibration workflow transparent for model comparison and clinical review.</p>
+          </div>
+          <div class="focus-grid">
+            <button class="focus-card reveal" type="button" data-focus-target="histopathology">
+              <div class="focus-icon focus-icon-patho">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+              </div>
+              <span class="focus-tag">Focus 01</span>
+              <h3>Histopathology</h3>
+              <p>Tissue-level oncology assessment with pathology-oriented model options and confidence-aware reporting.</p>
+              <div class="focus-points"><span>PLIP</span><span>QuiltNet</span><span>ECE comparison</span></div>
+            </button>
+            <button class="focus-card reveal" type="button" data-focus-target="thoracic">
+              <div class="focus-icon focus-icon-thoracic">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M3 9h18"/></svg>
+              </div>
+              <span class="focus-tag">Focus 02</span>
+              <h3>Thoracic X-ray</h3>
+              <p>Thoracic imaging triage view for lesion-oriented demonstrations with cross-site shift comparison.</p>
+              <div class="focus-points"><span>MedCLIP</span><span>BioMedCLIP</span><span>Shift-aware</span></div>
+            </button>
+            <article class="focus-card focus-card-static reveal">
+              <div class="focus-icon focus-icon-metrics">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+              </div>
+              <span class="focus-tag">Outputs</span>
+              <h3>Calibration Panel</h3>
+              <p>Confidence shown together with accuracy, ECE, ACE, MCE, mode comparison, and a reliability curve.</p>
+              <div class="metrics-stack">
+                <div class="metrics-line"><span>ECE</span><strong>Average calibration gap</strong></div>
+                <div class="metrics-line"><span>ACE</span><strong>Adaptive calibration view</strong></div>
+                <div class="metrics-line"><span>MCE</span><strong>Worst-case mismatch</strong></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── DEMO ─── -->
+      <section id="demo" class="section">
+        <div class="container">
+          <div class="section-heading reveal section-heading-compact">
+            <span class="section-label">Interactive Demo</span>
+            <h2>Upload an image and inspect calibrated confidence.</h2>
+            <p>Change the model, switch calibration mode, adjust the evaluation setting, and review the escalation threshold.</p>
+          </div>
+          <div class="demo-grid">
+            <!-- LEFT: Configuration -->
+            <section class="control-card glass-card reveal" aria-labelledby="console-title">
+              <div class="card-header">
+                <div>
+                  <span class="section-chip">Configuration</span>
+                  <h3 id="console-title">Inference Setup</h3>
+                </div>
+                <span class="status-chip" id="control-status">Ready</span>
+              </div>
+              <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Upload an image">
+                <input id="image-input" type="file" accept="image/*" hidden />
+                <div class="upload-icon-wrap">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </div>
+                <div class="upload-copy">
+                  <strong>Drop an image here or click to upload</strong>
+                  <p>Pathology tiles and thoracic x-rays preview instantly.</p>
+                </div>
+                <button class="button button-ghost button-small" type="button" id="browse-button">Browse Image</button>
+              </div>
+              <div class="sample-row" aria-label="Sample cases">
+                <button class="sample-chip" data-sample="histopathology" type="button">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                  Pathology sample
+                </button>
+                <button class="sample-chip" data-sample="thoracic" type="button">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                  Thoracic sample
+                </button>
+              </div>
+              <div class="preview-card" id="preview-card">
+                <div class="preview-media-wrap">
+                  <img id="image-preview" alt="Uploaded preview" />
+                  <div class="preview-placeholder" id="preview-placeholder">Image preview will appear here</div>
+                </div>
+                <div class="preview-meta">
+                  <strong id="preview-name">No image selected</strong>
+                  <span id="preview-detail">Use a sample or upload an image to begin.</span>
+                </div>
+              </div>
+              <form id="demo-form" class="form-grid">
+                <label class="field">
+                  <span>Clinical focus</span>
+                  <select id="modality-select" name="modality">
+                    <option value="histopathology">Histopathology</option>
+                    <option value="thoracic">Thoracic X-ray</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Model backbone</span>
+                  <select id="model-select" name="model"></select>
+                </label>
+                <div class="field span-2">
+                  <span>Calibration mode</span>
+                  <div class="segment-control" id="calibration-mode" role="radiogroup" aria-label="Calibration mode">
+                    <button type="button" class="segment-button" data-mode="base" aria-pressed="false">Without calibration</button>
+                    <button type="button" class="segment-button is-active" data-mode="calibrated" aria-pressed="true">Calibrated</button>
+                  </div>
+                </div>
+                <div class="field span-2">
+                  <span>Evaluation setting</span>
+                  <div class="segment-control" id="scenario-mode" role="radiogroup" aria-label="Evaluation setting">
+                    <button type="button" class="segment-button is-active" data-scenario="matched" aria-pressed="true">Institution matched</button>
+                    <button type="button" class="segment-button" data-scenario="shift" aria-pressed="false">Cross-site shift</button>
+                  </div>
+                </div>
+                <div class="field span-2 threshold-field">
+                  <div class="slider-head">
+                    <span>Escalation threshold</span>
+                    <strong id="threshold-value">78%</strong>
+                  </div>
+                  <input id="threshold-slider" type="range" min="55" max="95" value="78" />
+                  <p class="field-note">Determines when the case is flagged for prioritized secondary review.</p>
+                </div>
+                <article class="model-summary-panel span-2" id="model-summary"></article>
+                <button class="button button-primary button-block" type="submit" id="run-button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  Update Demo Output
+                </button>
+              </form>
+            </section>
+
+            <!-- RIGHT: Results -->
+            <section class="results-card glass-card reveal" aria-labelledby="results-title">
+              <div class="card-header">
+                <div>
+                  <span class="section-chip">Results</span>
+                  <h3 id="results-title">Prediction &amp; Calibration Output</h3>
+                </div>
+                <span class="status-chip" id="results-status">Live Demo</span>
+              </div>
+              <div id="results-empty" class="empty-state">
+                <div class="empty-graphic">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <h4>Ready to Evaluate</h4>
+                <p>Use a sample or upload an image to surface confidence, calibration metrics, and a reliability view.</p>
+              </div>
+              <div id="results-content" class="results-content hidden">
+                <div class="summary-grid">
+                  <article class="metric-card metric-card-accent"><span class="metric-label">Predicted class</span><strong class="metric-value" id="predicted-class">-</strong><span class="metric-helper" id="predicted-domain">-</span></article>
+                  <article class="metric-card"><span class="metric-label">Reference accuracy</span><strong class="metric-value" id="benchmark-accuracy">-</strong><span class="metric-helper" id="accuracy-note">Current model and setting</span></article>
+                  <article class="metric-card"><span class="metric-label">Calibration rating</span><strong class="metric-value" id="calibration-rating">-</strong><span class="metric-helper" id="calibration-rating-note">-</span></article>
+                  <article class="metric-card"><span class="metric-label">Review action</span><strong class="metric-value" id="review-action">-</strong><span class="metric-helper" id="review-action-note">-</span></article>
+                </div>
+                <div class="visual-grid">
+                  <article class="panel-card confidence-panel">
+                    <div class="panel-header-inline"><h4>Confidence Meter</h4><span class="inline-badge" id="confidence-badge">Prediction confidence</span></div>
+                    <div class="confidence-meter" id="confidence-meter"><div class="confidence-meter-core"><strong id="predicted-confidence">-</strong><span>Predicted confidence</span></div></div>
+                    <p class="subtle-note" id="confidence-note">Confidence summary will appear here.</p>
+                  </article>
+                  <article class="panel-card">
+                    <div class="panel-header-inline"><h4>Top Predictions</h4><span class="inline-badge" id="scenario-badge">Institution matched</span></div>
+                    <div id="top-predictions" class="top-predictions"></div>
+                  </article>
+                </div>
+                <div class="dual-grid">
+                  <article class="panel-card">
+                    <div class="panel-header-inline"><h4>Calibration Metrics</h4><span class="inline-badge" id="delta-badge">Compared with alternate mode</span></div>
+                    <div class="calibration-metrics-grid">
+                      <div class="metric-inline"><span>ECE</span><strong id="metric-ece">-</strong></div>
+                      <div class="metric-inline"><span>ACE</span><strong id="metric-ace">-</strong></div>
+                      <div class="metric-inline"><span>MCE</span><strong id="metric-mce">-</strong></div>
+                      <div class="metric-inline"><span>Mode delta</span><strong id="metric-delta">-</strong></div>
+                    </div>
+                    <p class="fine-print" id="metrics-footnote">Metric note.</p>
+                  </article>
+                  <article class="panel-card">
+                    <div class="panel-header-inline"><h4>Mode Comparison</h4><span class="inline-badge" id="mode-badge">Lower ECE is better</span></div>
+                    <div class="comparison-stack" id="mode-comparison"></div>
+                  </article>
+                </div>
+                <article class="panel-card reliability-panel">
+                  <div class="panel-header-inline"><h4>Reliability Curve</h4><span class="inline-badge" id="reliability-badge">Calibration view</span></div>
+                  <svg id="reliability-chart" viewBox="0 0 560 280" class="reliability-chart" role="img" aria-label="Reliability curve"></svg>
+                </article>
+                <article class="panel-card note-panel">
+                  <div class="panel-header-inline"><h4>Clinical Routing Note</h4><span class="inline-badge" id="routing-badge">Queue guidance</span></div>
+                  <p id="routing-note"></p>
+                </article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── METRICS GUIDE ─── -->
+      <section id="metrics" class="section section-soft">
+        <div class="container">
+          <div class="section-heading reveal section-heading-compact">
+            <span class="section-label">Metric Guide</span>
+            <h2>What the calibration outputs mean.</h2>
+            <p>Readable calibration terms during a demo that still map cleanly to the benchmark language.</p>
+          </div>
+          <div class="info-grid">
+            <article class="info-card reveal">
+              <div class="info-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+              <h3>ECE</h3>
+              <p>Expected Calibration Error — the average gap between confidence and correctness across bins.</p>
+            </article>
+            <article class="info-card reveal">
+              <div class="info-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+              <h3>ACE</h3>
+              <p>Adaptive Calibration Error — calibration quality measured using equal-mass bins for finer sensitivity.</p>
+            </article>
+            <article class="info-card reveal">
+              <div class="info-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <h3>MCE</h3>
+              <p>Maximum Calibration Error — the worst local mismatch across all confidence bins.</p>
+            </article>
+            <article class="info-card reveal">
+              <div class="info-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+              <h3>Reliability Curve</h3>
+              <p>The closer the curve tracks the diagonal, the better the confidence aligns with empirical accuracy.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>OncoCalib Demo</strong>
+          <p>A polished front-end for calibration-centric model walkthroughs. Wire to a validated inference service for live model outputs.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Top</a>
+          <a href="#demo">Demo</a>
+          <a href="#metrics">Metrics</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
